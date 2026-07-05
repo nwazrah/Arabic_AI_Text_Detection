@@ -2,7 +2,7 @@
 
 Detecting AI-generated Arabic text using classical ML, linguistic features, and transformer fine-tuning.
 
-**Try it live:** 🤗 Hugging Face Space — _link added after deployment, see [Hugging Face Demo](#hugging-face-demo)_
+**Try it live:** 🤗 [Hugging Face Space — arabic-ai-text-detector](https://huggingface.co/spaces/nawaf11570/arabic-ai-text-detector)
 
 ---
 
@@ -47,7 +47,7 @@ Notice how the human sample keeps informal spacing, English brand names, and loo
 | [`models/hybrid_xgboost_model/`](models/hybrid_xgboost_model) | **Hybrid**: character n-grams (TF‑IDF) + Farasa linguistic features → XGBoost | **93.16%** (best) | Best overall performer; partially interpretable via linguistic feature importances. Requires Farasa (Java) at inference time. |
 | [`models/arabert_model/`](models/arabert_model) | Fine-tuned **AraBERTv2** (`aubmindlab/bert-base-arabertv02`), binary sequence classification | 85.23% | Pure transformer/semantic model; no extra NLP tooling needed beyond `transformers`. |
 
-Both models output two classes: `0 = Human-written`, `1 = AI-generated`.
+Both models output two classes: `0 = Human-written`, `1 = AI-generated`. Both are also mirrored on the Hugging Face Hub: [arabic-ai-arabert](https://huggingface.co/nawaf11570/arabic-ai-arabert) · [arabic-ai-hybrid-xgboost](https://huggingface.co/nawaf11570/arabic-ai-hybrid-xgboost).
 
 > Three other models from the report (Naive Bayes, standalone character n-gram/LogReg, standalone Farasa + XGBoost) are discussed for comparison in the [report](report/Arabic_AI_Text_Detection_Report.pdf) but are not published here, since the two models above supersede them in accuracy.
 
@@ -175,7 +175,11 @@ pip install -r requirements.txt
 
 An interactive demo is available on Hugging Face Spaces, where you can test both models (or compare them side by side) on your own Arabic text:
 
-**🤗 [Space link — added after deployment]**
+**🤗 [huggingface.co/spaces/nawaf11570/arabic-ai-text-detector](https://huggingface.co/spaces/nawaf11570/arabic-ai-text-detector)**
+
+Companion model repos used by the Space: [arabic-ai-arabert](https://huggingface.co/nawaf11570/arabic-ai-arabert) · [arabic-ai-hybrid-xgboost](https://huggingface.co/nawaf11570/arabic-ai-hybrid-xgboost)
+
+> **Note:** the Space sleeps after a period of inactivity. On the first request after waking up, the hybrid model needs to download Farasa's ~240 MB POS-tagger jar, which can take a few minutes; subsequent requests are fast. The AraBERT model has no such delay.
 
 ## Notes for Future Users
 

@@ -13,7 +13,12 @@ Requires a working Java runtime (Farasa is a Java toolkit wrapped by the
 `farasapy` package, which downloads its jar file on first use).
 """
 
+import os
 import re
+
+# Ensure the Farasa JVM subprocess reads/writes UTF-8 regardless of the host
+# locale (some JDKs decouple stdout encoding from file.encoding on Windows).
+os.environ.setdefault("JAVA_TOOL_OPTIONS", "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8")
 
 from farasa.pos import FarasaPOSTagger
 
