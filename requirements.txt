@@ -1,0 +1,8 @@
+transformers>=4.57
+torch>=2.2
+scikit-learn>=1.5
+xgboost>=2.0
+joblib>=1.3
+farasapy>=0.0.14
+numpy
+pandas
